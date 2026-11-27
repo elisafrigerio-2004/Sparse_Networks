@@ -1,0 +1,11 @@
+*.log 
+*.txt 
+*.exe 
+*.o
+Datasets
+Datasets/**
+Presentation/main.*
+!Presentation/main.txt
+!Presentation/main.pdf
+
+

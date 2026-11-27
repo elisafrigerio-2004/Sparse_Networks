@@ -1,0 +1,574 @@
+\doxysection{Sp\+Graph Class Reference}
+\hypertarget{classSpGraph}{}\label{classSpGraph}\index{SpGraph@{SpGraph}}
+
+
+The {\ttfamily \doxylink{classSpGraph}{Sp\+Graph}} class provides methods for storage and analysis of small-\/to-\/medium sparse networks graphs.  
+
+
+
+
+{\ttfamily \+\#include $<$graph.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{Indent}\textbf{ Clustering and node degrees}\par
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{classSpGraph_a4dd34d9ab71be5eafca21d1a60ac3311}{Directed\+\_\+\+Clustering\+\_\+\+Coefficient}} (double \texorpdfstring{$\ast$}{*}average\+\_\+tot\+\_\+degree=nullptr, std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}total\+\_\+degrees=nullptr, std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}clustering\+\_\+coefficients=nullptr)
+\begin{DoxyCompactList}\small\item\em Computes average clustering coefficient for a directed graph. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{classSpGraph_a9e379c327965dd64e2cfdb25a621b727}{Undirected\+\_\+\+Clustering\+\_\+\+Coefficient}} (double \texorpdfstring{$\ast$}{*}average\+\_\+degree=nullptr, std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}degrees=nullptr, std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}clustering\+\_\+coefficients=nullptr)
+\begin{DoxyCompactList}\small\item\em Computes average clustering coefficient for an undirected graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{Indent}\textbf{ Depth First Search and (strongly) connected components}\par
+\begin{DoxyCompactItemize}
+\item 
+static unsigned int \doxymbox{\hyperlink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, std::\+vector$<$ std::\+vector$<$ uint32\+\_\+t $>$ $>$ \texorpdfstring{$\ast$}{*}connected\+\_\+components=nullptr)
+\begin{DoxyCompactList}\small\item\em Finds the connected components (CCs) of an undirected graph. \end{DoxyCompactList}\item 
+static unsigned int \doxymbox{\hyperlink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, std::\+vector$<$ std::\+vector$<$ uint32\+\_\+t $>$ $>$ \texorpdfstring{$\ast$}{*}connected\+\_\+components=nullptr)
+\begin{DoxyCompactList}\small\item\em Finds the strongly connected components (SCCs) of an directed graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Breadth First Search and shortest path lenght}\par
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classSpGraph_a4696cd845debe6569d0aa280c84ee0da}{Breadth\+\_\+\+First\+\_\+\+Exploration}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}distances=nullptr, std::\+vector$<$ uint32\+\_\+t $>$ \texorpdfstring{$\ast$}{*}tree\+\_\+parents=nullptr)
+\begin{DoxyCompactList}\small\item\em Explores the graph with Breadth First Search. \end{DoxyCompactList}\item 
+static double \doxymbox{\hyperlink{classSpGraph_ae4aac2824ad6270afb0d8dc6619ac6c4}{Average\+\_\+\+Shortest\+\_\+\+Path\+\_\+\+Lenght}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G)
+\begin{DoxyCompactList}\small\item\em Uses BFS to calculate shortest path lenght between each pair of nodes. It is not yet implemented for non (strongly) connected graphs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Static Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static double \doxymbox{\hyperlink{classSpGraph_a474ada14cb24ef3725513259d7b44967}{Breadth\+\_\+\+First\+\_\+\+Search}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, uint32\+\_\+t source, std::\+vector$<$ bool $>$ \&is\+\_\+visited, std::\+vector$<$ double $>$ \&d, std::\+vector$<$ uint32\+\_\+t $>$ \&parents)
+\begin{DoxyCompactList}\small\item\em Implements Breadth First Search algorithm. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classSpGraph_ac5462953a31e16e3f25a170790f357ad}{Depth\+\_\+\+First\+\_\+\+Search}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, uint32\+\_\+t source, std::\+vector$<$ bool $>$ \&is\+\_\+visited, std::\+vector$<$ uint32\+\_\+t $>$ \&post\+\_\+visit\+\_\+order)
+\begin{DoxyCompactList}\small\item\em Recursive implementation of Depth First Search. Needed by \doxylink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components()} and \doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()}. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classSpGraph_a4f83cd1b76b7f62da713c34af89548f1}{Reverse\+\_\+\+Depth\+\_\+\+First\+\_\+\+Search}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, uint32\+\_\+t source, std::\+vector$<$ bool $>$ \&is\+\_\+visited, std::\+vector$<$ u\+\_\+int32\+\_\+t $>$ \&post\+\_\+visit\+\_\+order)
+\begin{DoxyCompactList}\small\item\em Recursive implementation of Depth First Search on the reverse of given graph. Needed by \doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()}. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classSpGraph_a38dd27c4c0d0e92e6c355068d0cb7960}{Iterative\+\_\+\+Depth\+\_\+\+First\+\_\+\+Search}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G, uint32\+\_\+t source, std::\+vector$<$ bool $>$ \&is\+\_\+visited, std::\+vector$<$ uint32\+\_\+t $>$ \&post\+\_\+visit\+\_\+order)
+\begin{DoxyCompactList}\small\item\em Recursive implementation of Depth First Search. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSpGraph_adb661eb2484573ee923d564e060e398f}\label{classSpGraph_adb661eb2484573ee923d564e060e398f} 
+std::\+vector$<$ std::\+vector$<$ uint32\+\_\+t $>$ $>$ {\bfseries \+\_\+\+Ad\+\_\+list}
+\item 
+size\+\_\+t \doxymbox{\hyperlink{classSpGraph_a888baf82c2465335e1e8db17a7135496}{\+\_\+\+N\+\_\+nodes}}
+\begin{DoxyCompactList}\small\item\em Number of nodes in the graph. \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_ac14949f33ba7371a79bc4673b0836800}\label{classSpGraph_ac14949f33ba7371a79bc4673b0836800} 
+size\+\_\+t {\bfseries \+\_\+\+N\+\_\+edges}
+\begin{DoxyCompactList}\small\item\em Number of edges in the graph. (For an undirected graph, this is two times the edges). \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447}\label{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447} 
+bool {\bfseries \+\_\+is\+\_\+undirected}
+\begin{DoxyCompactList}\small\item\em True if graph is undirected. \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96}\label{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96} 
+bool {\bfseries \+\_\+is\+\_\+connected}
+\begin{DoxyCompactList}\small\item\em True if directed graph is connected (undirected) or strongly connected (directed). \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_a9cc986ba9a7aad5792c79698a1c79be8}\label{classSpGraph_a9cc986ba9a7aad5792c79698a1c79be8} 
+std::\+optional$<$ arma::\+sp\+\_\+mat $>$ {\bfseries \+\_\+A}
+\begin{DoxyCompactList}\small\item\em If needed, stores graph\textquotesingle{}s adjacency matrix in sparse format. \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_afb78669c33d111881cb86d3792e94820}\label{classSpGraph_afb78669c33d111881cb86d3792e94820} 
+std::\+optional$<$ std::\+vector$<$ std::\+string $>$ $>$ {\bfseries \+\_\+id\+\_\+to\+\_\+name}
+\begin{DoxyCompactList}\small\item\em If asked,stores vector of node names indexed by id. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Constructors and generators}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \doxymbox{\hyperlink{classSpGraph_acd425fee105269ee6e92a7b16ba62a78}{Sub\+Graph}} (std::\+vector$<$ uint32\+\_\+t $>$ \&S, bool is\+\_\+undirected=false, bool is\+\_\+connected=false) const
+\begin{DoxyCompactList}\small\item\em Constructs a subgraph given a set of nodes. \end{DoxyCompactList}\item 
+static \doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \doxymbox{\hyperlink{classSpGraph_a793c7c1a8a3030374fe54afa541e679d}{Build\+\_\+\+From\+\_\+\+Edges}} (std::\+string edges\+\_\+file, unsigned int rows\+\_\+to\+\_\+skip=0, bool keep\+\_\+names=true, std::\+ostream \&error\+\_\+stream=std::\+cerr)
+\begin{DoxyCompactList}\small\item\em Constructs a graph object given its list of edges. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Print}
+\begin{DoxyCompactItemize}
+\item 
+std::\+ostream \& \doxymbox{\hyperlink{classSpGraph_a07c89bd9f9e2f8a9ca5530472a5a35de}{Print\+\_\+w\+\_\+\+Names}} (std::\+ostream \&os)
+\begin{DoxyCompactList}\small\item\em Print the graph\textquotesingle{}s adjacency list using, if existing, stored node names. \end{DoxyCompactList}\item 
+std::\+ostream \& \doxymbox{\hyperlink{classSpGraph_a4653997da3a085d4ae373a212e681215}{Print\+\_\+\+Edges}} (std::\+ostream \&os, bool use\+\_\+names=false)
+\begin{DoxyCompactList}\small\item\em Print the graph\textquotesingle{}s edges list. \end{DoxyCompactList}\item 
+std::\+ostream \& \doxymbox{\hyperlink{classSpGraph_a891e23f038ff8d2f595bff1c2927b8da}{operator$<$$<$}} (std::\+ostream \&os, const \doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G)
+\begin{DoxyCompactList}\small\item\em Overloads the stream insertion operator to print the graph\textquotesingle{}s adjacency list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties and data member access}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSpGraph_aee8ca293cb34f63566740cf56907bea0}\label{classSpGraph_aee8ca293cb34f63566740cf56907bea0} 
+size\+\_\+t {\bfseries Get\+\_\+\+N\+\_\+nodes} () const
+\item 
+size\+\_\+t \doxymbox{\hyperlink{classSpGraph_a68743c90367af2da9fb2fa530623bd12}{Get\+\_\+\+N\+\_\+edges}} () const
+\item 
+const std::\+vector$<$ std::\+string $>$ \& \doxymbox{\hyperlink{classSpGraph_ac8d0e7bd1432c9499db63b04fdf60f9f}{Get\+\_\+\+Names}} () const
+\begin{DoxyCompactList}\small\item\em Returns the names of the nodes, if saved. \end{DoxyCompactList}\item 
+const arma::\+sp\+\_\+mat \& \doxymbox{\hyperlink{classSpGraph_ac01d37c6e6f0fdbb17f013c4bf8965a7}{Get\+\_\+\+Adjacency\+\_\+\+Matrix}} ()
+\begin{DoxyCompactList}\small\item\em If the graph\textquotesingle{}s adjacency matrix does not exists, builds it. \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_add519bfe1f42824c116fa856864214ce}\label{classSpGraph_add519bfe1f42824c116fa856864214ce} 
+void {\bfseries Erase\+\_\+\+Adjacency\+\_\+\+Matrix} ()
+\begin{DoxyCompactList}\small\item\em Erases adjacency matrix and frees up the memory. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classSpGraph_ad874438289706645c1a072bbbe1d70bc}{Is\+\_\+\+Undirected}} ()
+\begin{DoxyCompactList}\small\item\em Checks if the graph is undirected. \end{DoxyCompactList}\item 
+\Hypertarget{classSpGraph_a0ed24cdf89be54a33106b94515116a7a}\label{classSpGraph_a0ed24cdf89be54a33106b94515116a7a} 
+bool {\bfseries Get\+\_\+\+Is\+\_\+\+Undirected} ()
+\item 
+\Hypertarget{classSpGraph_a5092e9e192221c50ebdfe1c792239b62}\label{classSpGraph_a5092e9e192221c50ebdfe1c792239b62} 
+bool {\bfseries Get\+\_\+\+Is\+\_\+\+Connected} ()
+\item 
+static bool \doxymbox{\hyperlink{classSpGraph_a3aa3e4a2821f4d317b8074e0f7822778}{Is\+\_\+\+Connected}} (\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&G)
+\begin{DoxyCompactList}\small\item\em Checks graph\textquotesingle{}s connectivity. For directed graphs, it checks strong connectivity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The {\ttfamily \doxylink{classSpGraph}{Sp\+Graph}} class provides methods for storage and analysis of small-\/to-\/medium sparse networks graphs. 
+
+\label{classSpGraph_doc-func-members}
+\Hypertarget{classSpGraph_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSpGraph_ae4aac2824ad6270afb0d8dc6619ac6c4}\index{SpGraph@{SpGraph}!Average\_Shortest\_Path\_Lenght@{Average\_Shortest\_Path\_Lenght}}
+\index{Average\_Shortest\_Path\_Lenght@{Average\_Shortest\_Path\_Lenght}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Average\_Shortest\_Path\_Lenght()}{Average\_Shortest\_Path\_Lenght()}}
+{\footnotesize\ttfamily \label{classSpGraph_ae4aac2824ad6270afb0d8dc6619ac6c4} 
+double Sp\+Graph::\+\+Average\+\_\+\+Shortest\+\_\+\+Path\+\_\+\+Lenght (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Uses BFS to calculate shortest path lenght between each pair of nodes. It is not yet implemented for non (strongly) connected graphs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The average lenght of all shortest paths. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+runtime\+\_\+error} & if graph is non (strongly) connected \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_a474ada14cb24ef3725513259d7b44967}{Breadth\+\_\+\+First\+\_\+\+Search} 
+\end{DoxySeeAlso}
+\Hypertarget{classSpGraph_a4696cd845debe6569d0aa280c84ee0da}\index{SpGraph@{SpGraph}!Breadth\_First\_Exploration@{Breadth\_First\_Exploration}}
+\index{Breadth\_First\_Exploration@{Breadth\_First\_Exploration}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Breadth\_First\_Exploration()}{Breadth\_First\_Exploration()}}
+{\footnotesize\ttfamily \label{classSpGraph_a4696cd845debe6569d0aa280c84ee0da} 
+void Sp\+Graph::\+\+Breadth\+\_\+\+First\+\_\+\+Exploration (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}}]{distances}{ = {\ttfamily nullptr}, }\item[{std::\+vector$<$ uint32\+\_\+t $>$ \texorpdfstring{$\ast$}{*}}]{tree\+\_\+parents}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Explores the graph with Breadth First Search. 
+
+Breadth First Search algorithm started at source identifies the minimal spanning tree with source as root. Minimal means paths connecting each node to root are the shortest possible. Iterating over all nodes and using yet unvisited nodes as sources for BFSs, one can build a spanning forest of minimal trees. 
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+{\em tree\+\_\+parents} & If it points to a vector, vector (indexed by node ID) will be populated with nodes\textquotesingle{} tree parent ID. Tree roots (sources) have themselves as parent. ~\newline
+ \\
+\hline
+{\em distances} & If it points to a vector, vector (indexed by node ID) will be populated with nodes\textquotesingle{} distances from their respective source.\\
+\hline
+\end{DoxyParams}
+Breadth First Search and shortest paths \Hypertarget{classSpGraph_a474ada14cb24ef3725513259d7b44967}\index{SpGraph@{SpGraph}!Breadth\_First\_Search@{Breadth\_First\_Search}}
+\index{Breadth\_First\_Search@{Breadth\_First\_Search}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Breadth\_First\_Search()}{Breadth\_First\_Search()}}
+{\footnotesize\ttfamily \label{classSpGraph_a474ada14cb24ef3725513259d7b44967} 
+double Sp\+Graph::\+\+Breadth\+\_\+\+First\+\_\+\+Search (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{uint32\+\_\+t}]{source}{, }\item[{std::\+vector$<$ bool $>$ \&}]{is\+\_\+visited}{, }\item[{std::\+vector$<$ double $>$ \&}]{d}{, }\item[{std::\+vector$<$ uint32\+\_\+t $>$ \&}]{parents}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+
+
+Implements Breadth First Search algorithm. 
+
+Algorithm helpers 
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+{\em source} & ID of the node to use as source for the search. \\
+\hline
+{\em is\+\_\+visited} & vector (indexed by node ID) tracks visited nodes \\
+\hline
+{\em d} & vector (indexed by node ID) contains nodes\textquotesingle{} distance from source \\
+\hline
+{\em parents} & vector (indexed by node ID) contains nodes\textquotesingle{} tree parent ID \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Average lenght of BFS determined shortest paths.
+\end{DoxyReturn}
+Algorithm helpers \Hypertarget{classSpGraph_a793c7c1a8a3030374fe54afa541e679d}\index{SpGraph@{SpGraph}!Build\_From\_Edges@{Build\_From\_Edges}}
+\index{Build\_From\_Edges@{Build\_From\_Edges}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Build\_From\_Edges()}{Build\_From\_Edges()}}
+{\footnotesize\ttfamily \label{classSpGraph_a793c7c1a8a3030374fe54afa541e679d} 
+\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} Sp\+Graph::\+\+Build\+\_\+\+From\+\_\+\+Edges (\begin{DoxyParamCaption}\item[{std::\+string}]{edges\+\_\+file}{, }\item[{unsigned int}]{rows\+\_\+to\+\_\+skip}{ = {\ttfamily 0}, }\item[{bool}]{keep\+\_\+names}{ = {\ttfamily true}, }\item[{std::\+ostream \&}]{error\+\_\+stream}{ = {\ttfamily std::cerr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Constructs a graph object given its list of edges. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em adjacency\+\_\+list\+\_\+file} & A file containing the graph\textquotesingle{}s edges. Each edge must occupy a line. Edge endpoints must be comma-\/separated. Additional information is allowed, provided its comma-\/separated from the edge. \\
+\hline
+{\em rows\+\_\+to\+\_\+skip} & Number of initial rows to skip. \\
+\hline
+{\em keep\+\_\+names} & If true, stores a map matching node id to names. \`{}\+\_\+name\+\_\+to\+\_\+id\`{} \\
+\hline
+{\em error\+\_\+stream} & Stream for warning outputs. Defaults to std::\+cerr \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The generated graph.
+\end{DoxyReturn}
+Constructors and generators \Hypertarget{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}\index{SpGraph@{SpGraph}!Connected\_Components@{Connected\_Components}}
+\index{Connected\_Components@{Connected\_Components}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Connected\_Components()}{Connected\_Components()}}
+{\footnotesize\ttfamily \label{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa} 
+unsigned int Sp\+Graph::\+\+Connected\+\_\+\+Components (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{std::\+vector$<$ std::\+vector$<$ uint32\+\_\+t $>$ $>$ \texorpdfstring{$\ast$}{*}}]{connected\+\_\+components}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Finds the connected components (CCs) of an undirected graph. 
+
+Connected components of an undirected graph can be found via a simple Depth First Exploration. Each resulting depth first tree is indeed a connected component. 
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+{\em connected\+\_\+components} & If it points to a vector, vector will be populated with each component set of nodes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of connected components found. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+runtime\+\_\+error} & if called on a directed graph. Use \doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()} instead. \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_ac5462953a31e16e3f25a170790f357ad}{Depth\+\_\+\+First\+\_\+\+Search()}
+\end{DoxySeeAlso}
+Depth First Search and (strongly) connected components \Hypertarget{classSpGraph_ac5462953a31e16e3f25a170790f357ad}\index{SpGraph@{SpGraph}!Depth\_First\_Search@{Depth\_First\_Search}}
+\index{Depth\_First\_Search@{Depth\_First\_Search}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Depth\_First\_Search()}{Depth\_First\_Search()}}
+{\footnotesize\ttfamily \label{classSpGraph_ac5462953a31e16e3f25a170790f357ad} 
+void Sp\+Graph::\+\+Depth\+\_\+\+First\+\_\+\+Search (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{uint32\+\_\+t}]{source}{, }\item[{std::\+vector$<$ bool $>$ \&}]{is\+\_\+visited}{, }\item[{std::\+vector$<$ uint32\+\_\+t $>$ \&}]{post\+\_\+visit\+\_\+order}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+
+
+Recursive implementation of Depth First Search. Needed by \doxylink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components()} and \doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & \doxylink{classSpGraph}{Sp\+Graph} to analyze. \\
+\hline
+{\em source} & ID of the node to use as source for the search. \\
+\hline
+{\em is\+\_\+visited} & vector (indexed by node ID) tracks visited nodes. \\
+\hline
+{\em post\+\_\+visit\+\_\+order} & saves visited nodes, in post-\/visit order \\
+\hline
+\end{DoxyParams}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components()},\doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()} 
+\end{DoxySeeAlso}
+\Hypertarget{classSpGraph_a4dd34d9ab71be5eafca21d1a60ac3311}\index{SpGraph@{SpGraph}!Directed\_Clustering\_Coefficient@{Directed\_Clustering\_Coefficient}}
+\index{Directed\_Clustering\_Coefficient@{Directed\_Clustering\_Coefficient}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Directed\_Clustering\_Coefficient()}{Directed\_Clustering\_Coefficient()}}
+{\footnotesize\ttfamily \label{classSpGraph_a4dd34d9ab71be5eafca21d1a60ac3311} 
+double Sp\+Graph::\+\+Directed\+\_\+\+Clustering\+\_\+\+Coefficient (\begin{DoxyParamCaption}\item[{double \texorpdfstring{$\ast$}{*}}]{average\+\_\+tot\+\_\+degree}{ = {\ttfamily nullptr}, }\item[{std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}}]{total\+\_\+degrees}{ = {\ttfamily nullptr}, }\item[{std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}}]{clustering\+\_\+coefficients}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Computes average clustering coefficient for a directed graph. 
+
+It computes average clustering coefficient as defined in for directed graphs in \href{https://arxiv.org/abs/physics/0612169}{\texttt{https:\+/\+/\+arxiv.\+org/\+abs/\+physics/\+0612169}} (equation 8). It needs the graph\textquotesingle{}s adjacency matrix, if it does not exist already, it creates it and saves it as data member. 
+\begin{DoxyParams}{Parameters}
+{\em average\+\_\+tot\+\_\+degree} & if it points to a double value, it will use it to store average of total degrees \\
+\hline
+{\em total\+\_\+degrees} & if it points to a vector, it will use it to store total degree for each node. \\
+\hline
+{\em clustering\+\_\+coefficients} & if it points to a vector, it will use it to store clustering coefficient for each node. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The average clustering coefficient of the graph 
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+Adjacency matrix is saved as a data member. Release memory with \doxylink{classSpGraph_add519bfe1f42824c116fa856864214ce}{Erase\+\_\+\+Adjacency\+\_\+\+Matrix()} if no longer needed. 
+
+For undirected graphs using \doxylink{classSpGraph_a9e379c327965dd64e2cfdb25a621b727}{Undirected\+\_\+\+Clustering\+\_\+\+Coefficient()} should be faster. 
+\end{DoxyWarning}
+\Hypertarget{classSpGraph_ac01d37c6e6f0fdbb17f013c4bf8965a7}\index{SpGraph@{SpGraph}!Get\_Adjacency\_Matrix@{Get\_Adjacency\_Matrix}}
+\index{Get\_Adjacency\_Matrix@{Get\_Adjacency\_Matrix}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Get\_Adjacency\_Matrix()}{Get\_Adjacency\_Matrix()}}
+{\footnotesize\ttfamily \label{classSpGraph_ac01d37c6e6f0fdbb17f013c4bf8965a7} 
+const arma::\+sp\+\_\+mat \& Sp\+Graph::\+\+Get\+\_\+\+Adjacency\+\_\+\+Matrix (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+If the graph\textquotesingle{}s adjacency matrix does not exists, builds it. 
+
+\begin{DoxyReturn}{Returns}
+A reference to the graph\textquotesingle{}s adjacency matrix
+\end{DoxyReturn}
+Properties and data members access \Hypertarget{classSpGraph_a68743c90367af2da9fb2fa530623bd12}\index{SpGraph@{SpGraph}!Get\_N\_edges@{Get\_N\_edges}}
+\index{Get\_N\_edges@{Get\_N\_edges}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Get\_N\_edges()}{Get\_N\_edges()}}
+{\footnotesize\ttfamily \label{classSpGraph_a68743c90367af2da9fb2fa530623bd12} 
+size\+\_\+t Sp\+Graph::\+\+Get\+\_\+\+N\+\_\+edges (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns number of graph\textquotesingle{}s nodes. \Hypertarget{classSpGraph_ac8d0e7bd1432c9499db63b04fdf60f9f}\index{SpGraph@{SpGraph}!Get\_Names@{Get\_Names}}
+\index{Get\_Names@{Get\_Names}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Get\_Names()}{Get\_Names()}}
+{\footnotesize\ttfamily \label{classSpGraph_ac8d0e7bd1432c9499db63b04fdf60f9f} 
+const std::\+vector$<$ std::\+string $>$ \& Sp\+Graph::\+\+Get\+\_\+\+Names (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the names of the nodes, if saved. 
+
+Returns number of graph\textquotesingle{}s edges. 
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+bad\+\_\+optional\+\_\+access} & if names are not saved. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classSpGraph_a3aa3e4a2821f4d317b8074e0f7822778}\index{SpGraph@{SpGraph}!Is\_Connected@{Is\_Connected}}
+\index{Is\_Connected@{Is\_Connected}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Is\_Connected()}{Is\_Connected()}}
+{\footnotesize\ttfamily \label{classSpGraph_a3aa3e4a2821f4d317b8074e0f7822778} 
+bool Sp\+Graph::\+\+Is\+\_\+\+Connected (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Checks graph\textquotesingle{}s connectivity. For directed graphs, it checks strong connectivity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyRetVals}{Return values}
+{\em true} & if graph is connected. \doxylink{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96}{\+\_\+is\+\_\+connected} attribute will be set to true. \\
+\hline
+{\em false} & if graph is not connected. \\
+\hline
+\end{DoxyRetVals}
+\Hypertarget{classSpGraph_ad874438289706645c1a072bbbe1d70bc}\index{SpGraph@{SpGraph}!Is\_Undirected@{Is\_Undirected}}
+\index{Is\_Undirected@{Is\_Undirected}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Is\_Undirected()}{Is\_Undirected()}}
+{\footnotesize\ttfamily \label{classSpGraph_ad874438289706645c1a072bbbe1d70bc} 
+bool Sp\+Graph::\+\+Is\+\_\+\+Undirected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Checks if the graph is undirected. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyRetVals}{Return values}
+{\em true} & if graph is undirected. \doxylink{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447}{\+\_\+is\+\_\+undirected} attribute will be set to true. \\
+\hline
+{\em false} & if graph is directed \\
+\hline
+\end{DoxyRetVals}
+\begin{DoxyWarning}{Warning}
+Adjacency matrix is saved as a data member. Release memory with \doxylink{classSpGraph_add519bfe1f42824c116fa856864214ce}{Erase\+\_\+\+Adjacency\+\_\+\+Matrix()} if no longer needed. 
+\end{DoxyWarning}
+\Hypertarget{classSpGraph_a38dd27c4c0d0e92e6c355068d0cb7960}\index{SpGraph@{SpGraph}!Iterative\_Depth\_First\_Search@{Iterative\_Depth\_First\_Search}}
+\index{Iterative\_Depth\_First\_Search@{Iterative\_Depth\_First\_Search}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Iterative\_Depth\_First\_Search()}{Iterative\_Depth\_First\_Search()}}
+{\footnotesize\ttfamily \label{classSpGraph_a38dd27c4c0d0e92e6c355068d0cb7960} 
+void Sp\+Graph::\+\+Iterative\+\_\+\+Depth\+\_\+\+First\+\_\+\+Search (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{uint32\+\_\+t}]{source}{, }\item[{std::\+vector$<$ bool $>$ \&}]{is\+\_\+visited}{, }\item[{std::\+vector$<$ uint32\+\_\+t $>$ \&}]{post\+\_\+visit\+\_\+order}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+
+
+Recursive implementation of Depth First Search. 
+
+Implements DFS algorithm starting from source node. If graph is not connected, 
+\begin{DoxyParams}{Parameters}
+{\em G} & \doxylink{classSpGraph}{Sp\+Graph} to analyze \\
+\hline
+{\em } & \\
+\hline
+\end{DoxyParams}
+param source ID of the node to use as source for the search. \begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components} 
+\end{DoxySeeAlso}
+\Hypertarget{classSpGraph_a4653997da3a085d4ae373a212e681215}\index{SpGraph@{SpGraph}!Print\_Edges@{Print\_Edges}}
+\index{Print\_Edges@{Print\_Edges}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Print\_Edges()}{Print\_Edges()}}
+{\footnotesize\ttfamily \label{classSpGraph_a4653997da3a085d4ae373a212e681215} 
+std::\+ostream \& Sp\+Graph::\+\+Print\+\_\+\+Edges (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{os}{, }\item[{bool}]{use\+\_\+names}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Print the graph\textquotesingle{}s edges list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em use\+\_\+names} & If true, and node names have been stored, it prints node names instead of ids \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Reference to the output stream ({\ttfamily os}). 
+\end{DoxyReturn}
+\Hypertarget{classSpGraph_a07c89bd9f9e2f8a9ca5530472a5a35de}\index{SpGraph@{SpGraph}!Print\_w\_Names@{Print\_w\_Names}}
+\index{Print\_w\_Names@{Print\_w\_Names}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Print\_w\_Names()}{Print\_w\_Names()}}
+{\footnotesize\ttfamily \label{classSpGraph_a07c89bd9f9e2f8a9ca5530472a5a35de} 
+std::\+ostream \& Sp\+Graph::\+\+Print\+\_\+w\+\_\+\+Names (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{os}{}\end{DoxyParamCaption})}
+
+
+
+Print the graph\textquotesingle{}s adjacency list using, if existing, stored node names. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the output stream ({\ttfamily os}). 
+\end{DoxyReturn}
+\Hypertarget{classSpGraph_a4f83cd1b76b7f62da713c34af89548f1}\index{SpGraph@{SpGraph}!Reverse\_Depth\_First\_Search@{Reverse\_Depth\_First\_Search}}
+\index{Reverse\_Depth\_First\_Search@{Reverse\_Depth\_First\_Search}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Reverse\_Depth\_First\_Search()}{Reverse\_Depth\_First\_Search()}}
+{\footnotesize\ttfamily \label{classSpGraph_a4f83cd1b76b7f62da713c34af89548f1} 
+void Sp\+Graph::\+\+Reverse\+\_\+\+Depth\+\_\+\+First\+\_\+\+Search (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{uint32\+\_\+t}]{source}{, }\item[{std::\+vector$<$ bool $>$ \&}]{is\+\_\+visited}{, }\item[{std::\+vector$<$ u\+\_\+int32\+\_\+t $>$ \&}]{post\+\_\+visit\+\_\+order}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+
+
+Recursive implementation of Depth First Search on the reverse of given graph. Needed by \doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & \doxylink{classSpGraph}{Sp\+Graph}. It will analyze its reverse. \\
+\hline
+{\em source} & ID of the node to use as source for the search. \\
+\hline
+{\em is\+\_\+visited} & vector (indexed by node ID) tracks visited nodes. \\
+\hline
+{\em post\+\_\+visit\+\_\+order} & saves visited nodes, in post-\/visit order \\
+\hline
+\end{DoxyParams}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\+\_\+\+Connected\+\_\+\+Components()} 
+\end{DoxySeeAlso}
+\Hypertarget{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}\index{SpGraph@{SpGraph}!Strongly\_Connected\_Components@{Strongly\_Connected\_Components}}
+\index{Strongly\_Connected\_Components@{Strongly\_Connected\_Components}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Strongly\_Connected\_Components()}{Strongly\_Connected\_Components()}}
+{\footnotesize\ttfamily \label{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240} 
+unsigned int Sp\+Graph::\+\+Strongly\+\_\+\+Connected\+\_\+\+Components (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{, }\item[{std::\+vector$<$ std::\+vector$<$ uint32\+\_\+t $>$ $>$ \texorpdfstring{$\ast$}{*}}]{connected\+\_\+components}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Finds the strongly connected components (SCCs) of an directed graph. 
+
+Connected components of an undirected graph can be found via a double Depth First Exploration, as detailed in \href{https://doi.org/10.1016/j.ejc.2023.10381}{\texttt{https:\+/\+/\+doi.\+org/\+10.\+1016/\+j.\+ejc.\+2023.\+10381}} (algorithm B). The first exploration (forward search) builds a list of nodes in post-\/visit order. The second (backwards search), performs a Depth First Exploration on the reverse graph, starting from nodes in the reverse of forward search post-\/visit order. Each backwards search visits a strongly connected component. The reverse of a given graph is obtained by swapping all edges (for an undirected graph, it concides with the graph). 
+\begin{DoxyParams}{Parameters}
+{\em G} & The graph to analyze. \\
+\hline
+{\em connected\+\_\+components} & If it points to a vector, vector will be populated with each component set of nodes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of strongly connected components found. 
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+For undirected graphs using \doxylink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\+\_\+\+Components()} should be faster. 
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{classSpGraph_ac5462953a31e16e3f25a170790f357ad}{Depth\+\_\+\+First\+\_\+\+Search()} 
+
+\doxylink{classSpGraph_a4f83cd1b76b7f62da713c34af89548f1}{Reverse\+\_\+\+Depth\+\_\+\+First\+\_\+\+Search()} 
+\end{DoxySeeAlso}
+\Hypertarget{classSpGraph_acd425fee105269ee6e92a7b16ba62a78}\index{SpGraph@{SpGraph}!SubGraph@{SubGraph}}
+\index{SubGraph@{SubGraph}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{SubGraph()}{SubGraph()}}
+{\footnotesize\ttfamily \label{classSpGraph_acd425fee105269ee6e92a7b16ba62a78} 
+\doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} Sp\+Graph::\+\+Sub\+Graph (\begin{DoxyParamCaption}\item[{std::\+vector$<$ uint32\+\_\+t $>$ \&}]{S}{, }\item[{bool}]{is\+\_\+undirected}{ = {\ttfamily false}, }\item[{bool}]{is\+\_\+connected}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+
+
+Constructs a subgraph given a set of nodes. 
+
+\+\_\+is\+\_\+undirected and \+\_\+is\+\_\+connected attributes are inherited from the parent graph, unless otherwise specified. 
+\begin{DoxyParams}{Parameters}
+{\em S} & The subgraph nodes\textquotesingle{} IDs. ~\newline
+ \\
+\hline
+{\em is\+\_\+undirected} & Set to true only if absolutely sure subgraph is undirected (while your graph may not be). \\
+\hline
+{\em is\+\_\+connected} & Set to true only if absolutely sure subgraph is connected (while your graph may not be). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The generated subgraph. 
+\end{DoxyReturn}
+\begin{DoxyWarning}{Warning}
+Subgraph will not be initialized with an adjacency matrix. S will be sorted. 
+\end{DoxyWarning}
+\Hypertarget{classSpGraph_a9e379c327965dd64e2cfdb25a621b727}\index{SpGraph@{SpGraph}!Undirected\_Clustering\_Coefficient@{Undirected\_Clustering\_Coefficient}}
+\index{Undirected\_Clustering\_Coefficient@{Undirected\_Clustering\_Coefficient}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{Undirected\_Clustering\_Coefficient()}{Undirected\_Clustering\_Coefficient()}}
+{\footnotesize\ttfamily \label{classSpGraph_a9e379c327965dd64e2cfdb25a621b727} 
+double Sp\+Graph::\+\+Undirected\+\_\+\+Clustering\+\_\+\+Coefficient (\begin{DoxyParamCaption}\item[{double \texorpdfstring{$\ast$}{*}}]{average\+\_\+degree}{ = {\ttfamily nullptr}, }\item[{std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}}]{degrees}{ = {\ttfamily nullptr}, }\item[{std::\+vector$<$ double $>$ \texorpdfstring{$\ast$}{*}}]{clustering\+\_\+coefficients}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Computes average clustering coefficient for an undirected graph. 
+
+It computes average clustering coefficient as defined by Watts-\/\+Strogaz in \href{https://doi.org/10.1038/30918}{\texttt{https:\+/\+/\+doi.\+org/\+10.\+1038/\+30918}}. Specifically, it uses an equivalent formula reported in (\href{https://arxiv.org/abs/physics/0612169,equation}{\texttt{https:\+/\+/\+arxiv.\+org/\+abs/\+physics/\+0612169,equation}} 1). It needs the graph\textquotesingle{}s adjacency matrix, if it does not exist already, it creates it and saves it as data member. 
+\begin{DoxyParams}{Parameters}
+{\em average\+\_\+degree} & if it points to a double value, it will use it to store average of degrees \\
+\hline
+{\em degrees} & if it points to a vector, it will use it to store total degree for each node. \\
+\hline
+{\em clustering\+\_\+coefficients} & if it points to a vector, it will use it to store clustering coefficient for each node. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The average clustering coefficient of the graph. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+runtime\+\_\+error} & if called on a directed graph. Use \doxylink{classSpGraph_a4dd34d9ab71be5eafca21d1a60ac3311}{Directed\+\_\+\+Clustering\+\_\+\+Coefficient()} \\
+\hline
+\end{DoxyExceptions}
+\begin{DoxyWarning}{Warning}
+Adjacency matrix is saved as a data member. Release memory with \doxylink{classSpGraph_add519bfe1f42824c116fa856864214ce}{Erase\+\_\+\+Adjacency\+\_\+\+Matrix()} if no longer needed. 
+\end{DoxyWarning}
+
+
+\label{classSpGraph_doc-related-members}
+\Hypertarget{classSpGraph_doc-related-members}
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classSpGraph_a891e23f038ff8d2f595bff1c2927b8da}\index{SpGraph@{SpGraph}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily \label{classSpGraph_a891e23f038ff8d2f595bff1c2927b8da} 
+std::\+ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{os}{, }\item[{const \doxymbox{\hyperlink{classSpGraph}{Sp\+Graph}} \&}]{G}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Overloads the stream insertion operator to print the graph\textquotesingle{}s adjacency list. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the output stream ({\ttfamily os}).
+\end{DoxyReturn}
+Print 
+
+\label{classSpGraph_doc-variable-members}
+\Hypertarget{classSpGraph_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classSpGraph_a888baf82c2465335e1e8db17a7135496}\index{SpGraph@{SpGraph}!\_N\_nodes@{\_N\_nodes}}
+\index{\_N\_nodes@{\_N\_nodes}!SpGraph@{SpGraph}}
+\doxysubsubsection{\texorpdfstring{\_N\_nodes}{\_N\_nodes}}
+{\footnotesize\ttfamily \label{classSpGraph_a888baf82c2465335e1e8db17a7135496} 
+size\+\_\+t Sp\+Graph::\+\+\_\+\+N\+\_\+nodes\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Number of nodes in the graph. 
+
+Stores adjacency list of the graph 
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+graph.\+h\item 
+graph.\+cpp\end{DoxyCompactItemize}

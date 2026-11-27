@@ -1,0 +1,53 @@
+\begin{frame}{Node degrees}
+
+  Let $G=(V,E)$ be a directed graph and $A_G$ be its adjacency matrix. 
+
+  Given a node $v_i \in V$ we define : 
+  \begin{itemize}
+  \item \alert{in-degree}  $\degree{in} $ the number of vertices entering $v_i$.
+  \begin{equation*}
+    \degree{in} = \sum_{j=1}^n A_{ji}= \sum_{j=1}^n A_{ij}^T
+  \end{equation*}
+  
+  \item \alert{out-degree}  $\degree{out} $ the number of vertices exiting $v_i$.
+   \begin{equation*}
+    \degree{in} = \sum_{j=1}^n A_{ij}
+  \end{equation*}
+  \end{itemize}
+  
+  We define the total degree of the node as $\degree{tot} = \degree{in} + \degree{out} $. 
+
+  For an undirected graph $\degree{in} = \degree{out} = d_i$. 
+
+
+  
+\end{frame}
+
+\begin{frame}{Clustering coefficient}
+
+  For an undirected graph, we define the \alert{clustering coefficient} as: 
+
+  \begin{equation*}
+    C_i=\frac{(A^3)_{ii}}{d_i(d_i -1 )} 
+  \end{equation*}
+
+
+  The generalization for directed graphs is provided in \cite{Fagiolo_2007}: 
+
+
+
+  \begin{equation*}
+    C_i=\frac{((A+A^T)^3)_{ii}}{2 \degree{tot}(\degree{tot} -1 ) - 2d_i^{\leftrightarrow}}  
+  \end{equation*}
+
+
+where $d_i^{\leftrightarrow}= (A^2)_{ii}$ is the number of \alert{bilateral edges}. 
+
+We will be interested in the \alert{average clustering coefficient}:
+\begin{equation*}
+C=1/n \sum_{i=1}^{n} C_i.
+\end{equation*}
+
+  
+\end{frame}
+10

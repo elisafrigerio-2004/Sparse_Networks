@@ -1,0 +1,195 @@
+\doxysection{graph.\+h}
+\hypertarget{graph_8h_source}{}\label{graph_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SpGraph\_h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SpGraph\_h}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <armadillo>}\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{double}\ INF=std::numeric\_limits<double>::infinity();\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }SpGraph}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ std::vector<std::vector<uint32\_t>>\ \_Ad\_list;\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classSpGraph_a888baf82c2465335e1e8db17a7135496}{\_N\_nodes}};\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classSpGraph_ac14949f33ba7371a79bc4673b0836800}{\_N\_edges}};\ }
+\DoxyCodeLine{00032\ \ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447}{\_is\_undirected}};\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96}{\_is\_connected}};\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ std::optional<arma::sp\_mat>\ \doxymbox{\hyperlink{classSpGraph_a9cc986ba9a7aad5792c79698a1c79be8}{\_A}};\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ std::optional<std::vector<std::string>>\ \doxymbox{\hyperlink{classSpGraph_afb78669c33d111881cb86d3792e94820}{\_id\_to\_name}};\ }
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{classSpGraph_a474ada14cb24ef3725513259d7b44967}{Breadth\_First\_Search}}(SpGraph\ \&G,\ uint32\_t\ source,\ std::vector<bool>\ \ \&\ is\_visited,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ std::vector<double>\ \ \&\ d,std::vector<uint32\_t>\ \ \&\ parents);\ }
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classSpGraph_ac5462953a31e16e3f25a170790f357ad}{Depth\_First\_Search}}(SpGraph\ \&\ G,\ uint32\_t\ source,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ std::vector<bool>\ \ \&\ is\_visited,\ std::vector<uint32\_t>\ \&\ post\_visit\_order);\ }
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classSpGraph_a4f83cd1b76b7f62da713c34af89548f1}{Reverse\_Depth\_First\_Search}}(SpGraph\ \&\ G,\ uint32\_t\ source,\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ std::vector<bool>\ \ \&\ is\_visited,\ \ std::vector<u\_int32\_t>\ \&\ post\_visit\_order);\ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classSpGraph_a38dd27c4c0d0e92e6c355068d0cb7960}{Iterative\_Depth\_First\_Search}}(SpGraph\ \&\ G,\ uint32\_t\ source,\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<bool>\ \ \&\ is\_visited,\ std::vector<uint32\_t>\ \&\ post\_visit\_order);\ }
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00101\ \ \ \ \ }
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ SpGraph()\{\doxymbox{\hyperlink{classSpGraph_a888baf82c2465335e1e8db17a7135496}{\_N\_nodes}}=0;\doxymbox{\hyperlink{classSpGraph_ac14949f33ba7371a79bc4673b0836800}{\_N\_edges}}=0;\doxymbox{\hyperlink{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96}{\_is\_connected}}=\textcolor{keyword}{false};\ \doxymbox{\hyperlink{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447}{\_is\_undirected}}=\textcolor{keyword}{false};\}\ }
+\DoxyCodeLine{00105\ \ \ \ \ }
+\DoxyCodeLine{00106\ \ \ \ \ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{classSpGraph}{SpGraph}}\ \doxymbox{\hyperlink{classSpGraph_a793c7c1a8a3030374fe54afa541e679d}{Build\_From\_Edges}}(std::string\ edges\_file,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ rows\_to\_skip=0,\textcolor{keywordtype}{bool}\ keep\_names=\textcolor{keyword}{true},\ std::ostream\ \&\ error\_stream=std::cerr);\ }
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00130\ \ \ \ \ \doxymbox{\hyperlink{classSpGraph}{SpGraph}}\ \doxymbox{\hyperlink{classSpGraph_acd425fee105269ee6e92a7b16ba62a78}{SubGraph}}(std::vector<uint32\_t>\ \&\ S,\textcolor{keywordtype}{bool}\ is\_undirected=\textcolor{keyword}{false},\textcolor{keywordtype}{bool}\ is\_connected=\textcolor{keyword}{false})\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00139\ \ \ \ \ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keyword}{friend}\ std::ostream\&\ operator<<(std::ostream\&\ os,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classSpGraph}{SpGraph}}\ \&\ G);\ }
+\DoxyCodeLine{00145\ \ \ \ \ }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ }
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \ \ \ \ std::ostream\&\ \doxymbox{\hyperlink{classSpGraph_a07c89bd9f9e2f8a9ca5530472a5a35de}{Print\_w\_Names}}(std::ostream\&\ os);\ }
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ std::ostream\&\ \doxymbox{\hyperlink{classSpGraph_a4653997da3a085d4ae373a212e681215}{Print\_Edges}}(std::ostream\&\ os,\textcolor{keywordtype}{bool}\ use\_names=\textcolor{keyword}{false});\ }
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ ==========================================}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ Get\_N\_nodes()\textcolor{keyword}{const}\{\textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classSpGraph_a888baf82c2465335e1e8db17a7135496}{\_N\_nodes}};\};\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classSpGraph_a68743c90367af2da9fb2fa530623bd12}{Get\_N\_edges}}()\textcolor{keyword}{const}\{\textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classSpGraph_ac14949f33ba7371a79bc4673b0836800}{\_N\_edges}};\};\ }
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::string>\ \&\ \doxymbox{\hyperlink{classSpGraph_ac8d0e7bd1432c9499db63b04fdf60f9f}{Get\_Names}}()\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classSpGraph_afb78669c33d111881cb86d3792e94820}{\_id\_to\_name}}.value();\}\ ;\ }
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keyword}{const}\ arma::sp\_mat\ \&\ \doxymbox{\hyperlink{classSpGraph_ac01d37c6e6f0fdbb17f013c4bf8965a7}{Get\_Adjacency\_Matrix}}();\ }
+\DoxyCodeLine{00191\ \ \ \ \ }
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classSpGraph_add519bfe1f42824c116fa856864214ce}{Erase\_Adjacency\_Matrix}}()\{\doxymbox{\hyperlink{classSpGraph_a9cc986ba9a7aad5792c79698a1c79be8}{\_A}}.reset();\}\ }
+\DoxyCodeLine{00197\ \ \ \ \ }
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classSpGraph_ad874438289706645c1a072bbbe1d70bc}{Is\_Undirected}}();\ }
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordtype}{bool}\ Get\_Is\_Undirected()\{\textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classSpGraph_ad3526c9b6cdf3af7a46efb69f53fd447}{\_is\_undirected}};\ \}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classSpGraph_a3aa3e4a2821f4d317b8074e0f7822778}{Is\_Connected}}(SpGraph\ \&\ G);\ }
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordtype}{bool}\ Get\_Is\_Connected()\{\textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classSpGraph_aa5b541ca9a5f6c450e0db99edbe92d96}{\_is\_connected}};\ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \ \ }
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classSpGraph_a03e960e4f0c45db6305c9c0aa3c214aa}{Connected\_Components}}(SpGraph\ \&\ G,std::vector<std::vector<uint32\_t>>\ *\ connected\_components=\textcolor{keyword}{nullptr});\ }
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ }
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classSpGraph_aaaefac78a6adbb9bc8429f361a74b240}{Strongly\_Connected\_Components}}(SpGraph\ \&\ G,std::vector<std::vector<uint32\_t>>\ *\ connected\_components=\textcolor{keyword}{nullptr});\ }
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \ \ \ \ }
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classSpGraph_a4696cd845debe6569d0aa280c84ee0da}{Breadth\_First\_Exploration}}(SpGraph\ \&G,std::vector<double>\ \ *\ distances=\textcolor{keyword}{nullptr},std::vector<uint32\_t>\ \ *\ tree\_parents=\textcolor{keyword}{nullptr});\ }
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ }
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{classSpGraph_ae4aac2824ad6270afb0d8dc6619ac6c4}{Average\_Shortest\_Path\_Lenght}}(SpGraph\ \&G);\ }
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{classSpGraph_a4dd34d9ab71be5eafca21d1a60ac3311}{Directed\_Clustering\_Coefficient}}(\textcolor{keywordtype}{double}\ *\ average\_tot\_degree=\textcolor{keyword}{nullptr},std::vector<double>\ *\ total\_degrees=\textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<double>\ *\ clustering\_coefficients=\textcolor{keyword}{nullptr});\ }
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00348\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{classSpGraph_a9e379c327965dd64e2cfdb25a621b727}{Undirected\_Clustering\_Coefficient}}(\textcolor{keywordtype}{double}\ *\ average\_degree=\textcolor{keyword}{nullptr},std::vector<double>\ *\ degrees=\textcolor{keyword}{nullptr},}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<double>\ *\ clustering\_coefficients=\textcolor{keyword}{nullptr});\ }
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \ \ \ \ }
+\DoxyCodeLine{00352\ \ \ \ \ }
+\DoxyCodeLine{00354\ }
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \};}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ }
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ }
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
